@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StyleToMotionTokens",
+  "description": "Binding visual & optical handoff contract extracted from locked AI style images for HyperFrames / Remotion code motion graphics.",
+  "type": "object",
+  "required": [
+    "meta",
+    "palette",
+    "lighting",
+    "depth_planes",
+    "optical_film_pass",
+    "imperfections"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["project", "primary_medium", "source_key_art"],
+      "properties": {
+        "project": { "type": "string" },
+        "primary_medium": { "type": "string", "description": "Concrete physical medium, zero abstract adjectives." },
+        "source_key_art": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "required": ["surface_base_70", "structure_mid_25", "accent_focal_5", "bridge_transition", "shadow_subtone", "ink_primary", "paper_highlight"],
+      "properties": {
+        "surface_base_70": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "Dominant 70% muted ground. Never #000000 or #FFFFFF." },
+        "structure_mid_25": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "Secondary 25% structural tone." },
+        "accent_focal_5": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "Single high-intent focal anchor (<=5% frame area)." },
+        "bridge_transition": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "Intermediate hue bridging warm and cool light zones." },
+        "shadow_subtone": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "Lifted non-black shadow color carrying analogous/complementary hue." },
+        "ink_primary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "Primary text/line ink (lifted dark, never pure #000000)." },
+        "paper_highlight": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "Soft highlight white (never pure #FFFFFF)." }
+      }
+    },
+    "lighting": {
+      "type": "object",
+      "required": ["key_light_direction", "warm_zone_tint", "cool_zone_tint", "shadow_softness_px"],
+      "properties": {
+        "key_light_direction": { "type": "string", "enum": ["top-left", "top-right", "left", "right", "back-rim", "overcast-top"] },
+        "warm_zone_tint": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "cool_zone_tint": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "shadow_softness_px": { "type": "number", "minimum": 4, "maximum": 60 }
+      }
+    },
+    "depth_planes": {
+      "type": "object",
+      "required": ["bg_far", "mid_hero", "fg_overlay"],
+      "properties": {
+        "bg_far": {
+          "type": "object",
+          "properties": { "blur_px": { "type": "number" }, "parallax_ratio": { "type": "number" } }
+        },
+        "mid_hero": {
+          "type": "object",
+          "properties": { "blur_px": { "type": "number" }, "parallax_ratio": { "type": "number" } }
+        },
+        "fg_overlay": {
+          "type": "object",
+          "properties": { "blur_px": { "type": "number" }, "parallax_ratio": { "type": "number" } }
+        }
+      }
+    },
+    "optical_film_pass": {
+      "type": "object",
+      "required": ["darken_opacity", "overlay_opacity", "linear_light_opacity", "temporal_grain_strength", "black_lift"],
+      "properties": {
+        "darken_opacity": { "type": "number", "minimum": 0.1, "maximum": 0.45 },
+        "overlay_opacity": { "type": "number", "minimum": 0.1, "maximum": 0.35 },
+        "linear_light_opacity": { "type": "number", "minimum": 0.03, "maximum": 0.12 },
+        "temporal_grain_strength": { "type": "number", "minimum": 2, "maximum": 8 },
+        "black_lift": { "type": "number", "minimum": 0.02, "maximum": 0.08 }
+      }
+    },
+    "imperfections": {
+      "type": "object",
+      "required": ["texture_step_fps", "allowed_fake_breaks"],
+      "properties": {
+        "texture_step_fps": { "type": "integer", "enum": [6, 8, 10, 12] },
+        "allowed_fake_breaks": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Explicit localized imperfections allowed without breaking the master grid/perspective."
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "meta": {
+        "project": "nordic-editorial-demo",
+        "primary_medium": "uncoated off-white archival paper + painterly cel-shaded gouache ink",
+        "source_key_art": ["assets/style/key_art_01.png"]
+      },
+      "palette": {
+        "surface_base_70": "#1A222C",
+        "structure_mid_25": "#2D3B49",
+        "accent_focal_5": "#E39B4B",
+        "bridge_transition": "#C9B77A",
+        "shadow_subtone": "#1D1A2B",
+        "ink_primary": "#161B22",
+        "paper_highlight": "#EFEAE0"
+      },
+      "lighting": {
+        "key_light_direction": "top-left",
+        "warm_zone_tint": "#D98A4E",
+        "cool_zone_tint": "#5C82A6",
+        "shadow_softness_px": 18
+      },
+      "depth_planes": {
+        "bg_far": { "blur_px": 6, "parallax_ratio": 0.35 },
+        "mid_hero": { "blur_px": 0, "parallax_ratio": 1.0 },
+        "fg_overlay": { "blur_px": 4, "parallax_ratio": 1.35 }
+      },
+      "optical_film_pass": {
+        "darken_opacity": 0.28,
+        "overlay_opacity": 0.20,
+        "linear_light_opacity": 0.07,
+        "temporal_grain_strength": 4,
+        "black_lift": 0.03
+      },
+      "imperfections": {
+        "texture_step_fps": 8,
+        "allowed_fake_breaks": [
+          "1px hand-inked overhang lines tinted by local light zone",
+          "subtle spiral wind strokes on bg_far at 8fps",
+          "micro 0.5px edge chromatic aberration on final render"
+        ]
+      }
+    }
+  ]
+}

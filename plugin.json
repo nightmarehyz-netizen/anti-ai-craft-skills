@@ -1,0 +1,13 @@
+{
+  "name": "anti-ai-craft",
+  "displayName": "Anti-AI Craft",
+  "version": "0.1.0",
+  "description": "Two-domain (Image Style Anchoring + Code Motion Graphics) granular skill suite for HyperFrames and Remotion that eliminates AI visual, timing, optical, and audio slop.",
+  "author": "nightmarehyz-netizen",
+  "repository": "https://github.com/nightmarehyz-netizen/anti-ai-craft-skills",
+  "suggestedPrompts": [
+    "帮我按 img-style-lock 为这个视频项目建立物理媒介风格定调并输出 STYLE_LOCK.md",
+    "从这张定调图里按 img-color-and-texture 抽取带过渡色和暗部藏色的 style-tokens.json",
+    "按 motion-layout-anti-slop 与 motion-rhythm-and-timing 审查并改造当前 HyperFrames/Remotion 动效代码"
+  ]
+}

@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+*.mp4
+*.png
+*.jpg
+*.wav
+*.mp3
+temp/
+tmp/
